@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Switch 2: Super Mario Odyssey 1.4.1 through kaiHEN.
 //
-// Every installAtSym below is baked into main/sdk by SMO-Switch2/make_hook_main.py (tools/s2/package.sh runs
+// Every installAtSym below is baked into main/sdk by tools/s2/bake/make_hook_main.py (tools/s2/package.sh runs
 // it), so adding a hook needs a re-package, not just a rebuild. 1.4.1's main is stripped: only functions it
 // still exports (nnMain, nvnLoadCProcs, ...) and SDK functions can be hooked or called. BTT's game hooks
 // (GameSystem::init/drawMain, HakoniwaSequence::update, the settings and timer hooks, custom boot) come back

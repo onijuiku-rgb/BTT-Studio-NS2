@@ -4,7 +4,7 @@
 //
 // Nothing can patch the game's code at runtime on Switch 2, and 1.4.1's main is stripped, so BTT runs
 // differently there than on Switch 1:
-//   - hooks are baked into main/sdk at build time (SMO-Switch2/make_hook_main.py reads the HKS2SYM: tags);
+//   - hooks are baked into main/sdk at build time (tools/s2/bake/make_hook_main.py reads the HKS2SYM: tags);
 //   - ImGui is drawn from nvnQueuePresentTexture with the NVN device captured from nvnLoadCProcs (there is no
 //     GameSystem::drawMain symbol to hook), using LibHakkun's NVN2 ImGui shader;
 //   - logs go out over UDP (the game's SD access is refused, 2002-6400); tools/s2/udp_logserver.py receives

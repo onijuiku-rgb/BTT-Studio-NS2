@@ -16,3 +16,4 @@ re-work/
 .envrc.private
 __pycache__/
 *.pyc
+deploy-release/

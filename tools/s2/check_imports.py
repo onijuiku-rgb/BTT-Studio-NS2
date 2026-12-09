@@ -19,7 +19,7 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "SMO-Switch2"))
+sys.path.insert(0, os.path.join(HERE, "bake"))
 from make_hook_main import dynamic_tags, image, load_nso  # noqa: E402
 
 MODULES = ("main", "sdk", "rtld", "subsdk0")

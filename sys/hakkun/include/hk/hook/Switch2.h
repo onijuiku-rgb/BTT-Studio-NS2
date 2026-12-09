@@ -7,7 +7,7 @@
 // Switch 2 (kaiHEN / Moader) load-time hooks.
 //
 // Nothing can patch the game's code at runtime on Switch 2 (no MapProcessMemory, execute-only .text), so the game's
-// main is patched once, at build time, by SMO-Switch2/make_hook_main.py: each hooked function's first instruction
+// main is patched once, at build time, by tools/s2/bake/make_hook_main.py: each hooked function's first instruction
 // becomes a branch to a small stub that asks a shared dispatcher for the hook, which looks it up here, in this
 // module's exported table, by the hash of the function's mangled name.
 //
