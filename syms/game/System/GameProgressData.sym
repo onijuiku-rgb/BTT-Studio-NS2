@@ -1,0 +1,10 @@
+@smo:100,101,110,120
+
+_ZNK16GameProgressData16isAlreadyGoWorldEi
+
+@smo:130
+
+_ZNK16GameProgressData16isAlreadyGoWorldEi = 0x004e1060
+
+@smo:141
+_ZNK16GameProgressData16isAlreadyGoWorldEi = 0x004ccc04

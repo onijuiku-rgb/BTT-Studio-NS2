@@ -1,0 +1,18 @@
+build/
+.cache/
+compile_commands.json
+lib/std
+package/
+
+.direnv
+.vscode
+deploy/
+tools/s2/logs/
+re-work/
+
+# nested upstream clones kept locally, not tracked (sys = LibHakkun with our Switch 2 patches)
+.git-upstream/
+**/.git-upstream/
+.envrc.private
+__pycache__/
+*.pyc

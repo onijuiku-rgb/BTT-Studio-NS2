@@ -1,0 +1,97 @@
+
+#pragma once
+
+#include "hk/ValueOrResult.h"
+#include "hk/container/FixedVec.h"
+#include "hk/services/sm.h"
+#include "hk/sf/sf.h"
+#include "hk/types.h"
+#include "hk/util/Singleton.h"
+#include "hk/util/Stream.h"
+#include <alloca.h>
+#include <cstring>
+#include <span>
+
+namespace hk::lm {
+
+    class Logger : sf::Service {
+        friend class LogManager;
+
+        Logger(sf::Service&& service)
+            : sf::Service(std::forward<sf::Service>(service)) { };
+
+        FixedVec<u8, 4> encodeUleb128(u32 value) {
+            FixedVec<u8, 4> result;
+
+            do {
+                u8 byte = value & 0x7F;
+                value >>= 7;
+
+                if (value != 0)
+                    byte |= 0x80;
+
+                result.add(byte);
+            } while (value != 0);
+
+            return result;
+        }
+
+    public:
+        Result log(StringView text) {
+            struct LogPacketHeader {
+                u64 processId;
+                u64 threadId;
+                u8 flags;
+                u8 padding;
+                u8 severity;
+                u8 verbosity;
+                u32 payloadSize;
+            };
+
+            auto sizeBytes = encodeUleb128(text.size_bytes());
+            auto logData = cast<u8*>(alloca(sizeof(LogPacketHeader) + 1 + sizeBytes.size() + text.size_bytes()));
+            util::Stream stream(logData);
+            stream.write(LogPacketHeader {
+                .processId = 0,
+                .threadId = 0,
+                .flags = 0,
+                .padding = 0,
+                .severity = 4, // "fatal"
+                .verbosity = 0,
+                .payloadSize = u32(1 + sizeBytes.size() + text.size_bytes()),
+            });
+            // chunk key text log
+            stream.write(u8(2));
+            stream.writeIterator<u8>(sizeBytes);
+            stream.writeIterator<char>(text);
+
+            auto request = sf::Request(this, 0);
+            request.addInAutoselect(logData, stream.tell());
+            return invokeRequest(move(request));
+        }
+    };
+
+    class LogManager : public sf::Service {
+        HK_SINGLETON(LogManager);
+
+    public:
+        LogManager(sf::Service&& service)
+            : sf::Service(move(service)) { }
+
+        static ValueOrResult<LogManager*> initialize() {
+            createInstance(HK_TRY(sm::ServiceManager::instance()->getServiceHandle<"lm">()));
+            return instance();
+        }
+
+        ValueOrResult<Logger> getLogger() {
+            u64 pidReserved = 0;
+            auto request = sf::Request(this, 0, &pidReserved);
+            request.setSendPid();
+            return invokeRequest(move(request), [this](sf::Response& response) {
+                sf::Service subservice = response.nextSubservice(this);
+                return Logger(move(subservice));
+            });
+        }
+    };
+
+} // namespace hk::lm

@@ -1,0 +1,19 @@
+@smo:100,101,110,120
+
+_ZN2al15setVelocityZeroEPNS_9LiveActorE
+_ZN2al10calcSpeedHEPKNS_9LiveActorE
+_ZN2al10calcSpeedVEPKNS_9LiveActorE
+_ZN2al9calcSpeedEPKNS_9LiveActorE
+
+@smo:130
+
+_ZN2al15setVelocityZeroEPNS_9LiveActorE = 0x006654b0
+_ZN2al10calcSpeedVEPKNS_9LiveActorE = 0x00668790
+_ZN2al9calcSpeedEPKNS_9LiveActorE = 0x00666da0
+_ZN2al10calcSpeedHEPKNS_9LiveActorE = 0x00668700
+
+@smo:141
+_ZN2al10calcSpeedHEPKNS_9LiveActorE = 0x00867b20
+_ZN2al10calcSpeedVEPKNS_9LiveActorE = 0x00867b90
+_ZN2al9calcSpeedEPKNS_9LiveActorE = 0x008662e0
+_ZN2al15setVelocityZeroEPNS_9LiveActorE = 0x00864a40

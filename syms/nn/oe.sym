@@ -1,0 +1,4 @@
+@sdk
+
+_ZN2nn2oe16GetOperationModeEv
+_ZN2nn2oe20GetCurrentFocusStateEv

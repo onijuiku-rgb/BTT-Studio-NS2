@@ -1,0 +1,6 @@
+@sdk
+
+// the game SDK's SM client (src/s2/KaihenSd.cpp opens ldr:ro through it, as kaiHEN's attach module does)
+_ZN2nn2sm10InitializeEv
+_ZN2nn2sm8FinalizeEv
+_ZN2nn2sm16GetServiceHandleEPNS_3svc6HandleEPKcm

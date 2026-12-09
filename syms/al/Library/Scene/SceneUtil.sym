@@ -1,0 +1,14 @@
+@smo:100,101,110,120
+
+_ZN2al20getScenePlayerHolderEPKNS_5SceneE
+_ZN2al17tryGetPlayerActorEPKNS_12PlayerHolderEi
+
+@smo:130
+
+_ZN2al20getScenePlayerHolderEPKNS_5SceneE = 0x0074d320
+_ZN2al17tryGetPlayerActorEPKNS_12PlayerHolderEi = 0x00713290
+
+@smo:141
+
+_ZN2al20getScenePlayerHolderEPKNS_5SceneE = 0x0094d610
+_ZN2al17tryGetPlayerActorEPKNS_12PlayerHolderEi = 0x00911960

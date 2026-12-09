@@ -1,0 +1,3 @@
+- option descriptions
+- full heal hotkey
+- remove cappy button

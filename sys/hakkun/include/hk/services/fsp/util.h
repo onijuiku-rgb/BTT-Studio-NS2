@@ -1,0 +1,9 @@
+#pragma once
+
+#include "hk/services/fsp/result.h" // IWYU pragma: keep
+#include "hk/types.h"
+
+namespace hk::fsp {
+    constexpr size maxPathSize = 0x301;
+#define ASSERT_PATH_LEN(PATH) HK_UNLESS((PATH).size() < maxPathSize, ResultPathTooLong())
+} // namespace hk::fsp

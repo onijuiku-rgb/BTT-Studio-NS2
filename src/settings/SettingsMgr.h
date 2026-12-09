@@ -1,0 +1,111 @@
+#pragma once
+
+#include "helpers/Singleton.h"
+#include "imgui.h"
+#include "menu/Timer.h"
+
+namespace btt {
+
+#define SETTING(NAME) bool mIsEnable##NAME = false
+#define KEY(NAME) SettingsHotkey m##NAME##Key = SettingsHotkey::Disabled
+
+#define VERSION "1.3.2"
+#ifdef BTTDEBUG
+# define SUBVER "-dev"
+#else
+# define SUBVER ""
+#endif
+
+class SettingsMgr {
+    BTT_SINGLETON(SettingsMgr)
+
+public:
+    SettingsMgr() = default;
+
+    enum class InputDisplayColor : u8 {
+        None,
+        White,
+        Gray,
+        Black,
+        Red,
+        Blue,
+        Yellow,
+        Green,
+        Orange,
+        Purple,
+        Pink,
+        LightBlue
+    };
+    enum class SettingsHotkey : u8 { Disabled, None, L, R, ZL, ZR, LR, LZL, LZR, RZL, RZR };
+
+    struct __attribute__((packed)) Settings {
+        char Version[0x8] = VERSION;
+        SETTING(MoonRefresh);
+        SETTING(GrayMoonRefresh);
+        SETTING(NoDamage);
+        SETTING(DisableMoonLock);
+        SETTING(AlwaysManualCutscene);
+        SETTING(DisableAutoSave);
+        SETTING(DisableMusic);
+        SETTING(AlwaysCheckpoints);
+        SETTING(RefreshWarpText);
+        SETTING(RefreshKingdomEnter);
+        SETTING(TpHotkeys);
+        SETTING(DisableTpPuppet);
+        SETTING(RefreshPurps);
+        SETTING(InputDisplay);
+        SETTING(DoorRefresh);
+        SETTING(ShardRefresh);
+        SETTING(FlowerPotRefresh);
+        SETTING(NoCheckpointTouch);
+        SETTING(SkipCloud);
+        SETTING(AllCheckpoints);
+        SETTING(Input2P);
+        SETTING(HintPhotoSpawn);
+        SETTING(SegmentTimer);
+        SETTING(SegTimerSplit);
+        SETTING(RefreshNpc);
+        SETTING(DisableCoinStackSave);
+        SETTING(PipeMazeOverride);
+        InputDisplayColor mInputDisplayButtonColor = InputDisplayColor::White;
+        InputDisplayColor mInputDisplayButtonPressedColor = InputDisplayColor::Pink;
+        InputDisplayColor mInputDisplayStickColor = InputDisplayColor::White;
+        InputDisplayColor mInputDisplayRingColor = InputDisplayColor::Gray;
+        InputDisplayColor mInputDisplayBackColor = InputDisplayColor::Black;
+        KEY(KillScene);
+        KEY(HealMario);
+        KEY(FullHealMario);
+        KEY(PrevScene);
+        KEY(IncTpIndex);
+        KEY(DecTpIndex);
+        KEY(AddCoins);
+        KEY(DecCoins);
+        KEY(LifeUp);
+        KEY(IncPattern);
+        KEY(DecPattern);
+        KEY(TimerStart);
+        KEY(TimerEnd);
+        KEY(TimerReset);
+        KEY(WarpLastCp);
+        TimerHookType mTimerStartType = TimerHookType::None;
+        TimerHookType mTimerEndType = TimerHookType::None;
+        u8 mWorldTravelingStatus = 0;
+        u8 mMenuCorner = 0;
+        u8 mMenuKey = 0;
+        u8 mMoonRefreshText = 0;
+        u8 mWigglerPattern = 0;
+        u8 mPipeRando1 = 0;
+        u8 mPipeRando2 = 0;
+        u8 mPipeRando3 = 0;
+        ImVec2 mInfoPos = ImVec2(0, 0);
+        ImVec2 mInputDisplayPosP2 = ImVec2(1600.f / 2, 900.f / 2);
+        ImVec2 mTimerPos = ImVec2(1600.f / 2, 900.f / 2);
+        ImVec2 mInputDisplayPos = ImVec2(1600.f / 2, 900.f / 2);
+    } mSettings;
+
+    // Settings* getSettings() { return &mSettings; }
+
+    static Settings* getSettings() { return sInstance ? &sInstance->mSettings : nullptr; }
+};
+
+} // namespace btt
